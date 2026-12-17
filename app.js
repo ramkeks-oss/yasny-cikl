@@ -1715,9 +1715,8 @@ function viewCalendar() {
     cells.push(renderDayCell(dt, m, d));
   }
 
-  const head = `<div class="page-head">
-    <p class="eyebrow">Месячные, прогноз и фертильные дни</p>
-    <h1>Календарь</h1>
+  const head = `<div class="page-head page-head-compact">
+    <p class="eyebrow" style="margin-bottom:0">Месячные, прогноз и фертильные дни</p>
   </div>`;
 
   const card = `<div class="card">

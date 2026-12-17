@@ -2211,3 +2211,6 @@ html[data-theme="dark"] .day.period { color: #fff; }
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 25%, transparent);
 }
 
+
+/* Календарь: компактная шапка без заголовка */
+.page-head-compact { margin-bottom: 12px; }

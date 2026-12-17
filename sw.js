@@ -1,5 +1,5 @@
 /* Ясный цикл — офлайн-кэш для PWA */
-const CACHE = 'yasnyy-tsikl-v6';
+const CACHE = 'yasnyy-tsikl-v7';
 const ASSETS = [
   './',
   './index.html',
