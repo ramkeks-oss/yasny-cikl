@@ -467,6 +467,11 @@ const I18N = {
   'Ваш цикл сегодня': ['Your cycle today', '今日周期'],
   'Месячные закончились': ['Period ended', '月经结束了'],
   'Начались месячные': ['Period started', '月经来了'],
+  'Начало месячных': ['Start period', '月经开始'],
+  'Конец месячных': ['End period', '月经结束'],
+  'Месячные уже идут': ['Your period is already ongoing', '经期正在进行'],
+  'Месячные сейчас не идут': ['No period is marked right now', '当前没有经期标记'],
+  'Месячные завершены': ['Period ended', '月经结束了'],
   'Месячные ожидаются сегодня': ['Your period is expected today', '预计今天来月经'],
   'день цикла': ['cycle day', '周期天数'],
   'Фазы цикла': ['Cycle phases', '周期阶段'],
@@ -1469,17 +1474,14 @@ function viewToday() {
 
   let title = '';
   let sub = '';
-  let primaryBtn = '';
   let note = '';
 
   if (d.phaseKey === 'menstruation') {
     title = `Идёт ${d.periodDay}-й день месячных`;
     sub = `День ${d.cycleDay} цикла. Обычная длительность — ${d.predLen} ${daysWord(d.predLen)}; её можно поправить в календаре.`;
-    primaryBtn = `<button type="button" class="btn btn-secondary" data-act="toggle-period-today">${I.check}<span>Месячные закончились</span></button>`;
   } else if (d.overdue > 0) {
     title = `Задержка ${d.overdue} ${daysWord(d.overdue)}`;
     sub = `Месячные ожидались ${fmtDate(d.nextStart)}. Небольшие сдвиги бывают. Если задержка затянулась — это повод поговорить с врачом.`;
-    primaryBtn = `<button type="button" class="btn btn-primary" data-act="toggle-period-today">${I.drop}<span>Начались месячные</span></button>`;
   } else {
     if (d.daysToNext === 0) {
       title = 'Месячные ожидаются сегодня';
@@ -1493,8 +1495,12 @@ function viewToday() {
     if (d.daysToNext > 0 && d.recent.length === 0) {
       note = `<span class="hero-note">${I.info}Прогноз пока по настройкам (${d.avg} ${daysWord(d.avg)}). Укажите прошлые месячные — станет точнее.</span>`;
     }
-    primaryBtn = `<button type="button" class="btn btn-primary" data-act="toggle-period-today">${I.drop}<span>Начались месячные</span></button>`;
   }
+
+  const periodBtns = `<div class="period-actions">
+    <button type="button" class="btn ${d.inPeriod ? 'btn-secondary' : 'btn-primary'}" data-act="start-period-today">${I.drop}<span>Начало месячных</span></button>
+    <button type="button" class="btn ${d.inPeriod ? 'btn-primary' : 'btn-secondary'}" data-act="end-period-today">${I.check}<span>Конец месячных</span></button>
+  </div>`;
 
   // Кольцо
   const R = 88;
@@ -1523,14 +1529,12 @@ function viewToday() {
   const hero = `<section class="hero" style="--phase:${ph.color};--phase-soft:${ph.soft}">
     ${HERO_ORNAMENT}
     <button type="button" class="hero-cat cat-${catKey}" data-act="pet-cat" aria-label="Котик-компаньон: погладить" title="Погладить котика"></button>
-    <span class="hero-phase">${esc(pname)}</span>
     ${ring}
-    ${phaseRail}
     <h2 class="hero-title">${esc(title)}</h2>
     <p class="hero-sub">${esc(sub)}</p>
     ${note}
     <div class="hero-actions">
-      ${primaryBtn}
+      ${periodBtns}
       <button type="button" class="btn btn-soft" data-act="go-diary" data-date="${today}">${I.edit}<span>Записать день</span></button>
     </div>
     <div class="hero-stats">
@@ -1569,11 +1573,12 @@ function viewToday() {
 
   // Фаза
   const tips = ph.tips.map(t => `<div class="tip"><strong>${esc(t[0])}</strong>${esc(t[1])}</div>`).join('');
-  const phaseCard = `<div class="card">
+  const phaseCard = `<div class="card phase-card">
     <div class="card-head">
       <span class="card-icon" style="background:${ph.soft};color:${ph.color}">${I.leaf}</span>
       <h3>${esc(pname)}: что происходит</h3>
     </div>
+    ${phaseRail}
     <p class="phase-desc">${esc(ph.desc)}</p>
     <div class="phase-grid">${tips}</div>
     <div class="disclaimer">${I.shield}<span>Календарный прогноз — не диагноз и не метод контрацепции. Овуляция может сдвигаться из-за стресса, болезни или перелётам.</span></div>
@@ -2242,6 +2247,53 @@ function viewStats() {
 }
 
 /* ---------- Действия ---------- */
+
+function startPeriodToday() {
+  const key = todayStr();
+  const cd = computeData(key);
+  if (cd.inPeriod) {
+    toast('Месячные уже идут');
+    return;
+  }
+  const snap = JSON.stringify(state.days);
+  const dd = ensureDay(key);
+  dd.period = true;
+  dd.flow = dd.flow || 3;
+  save();
+  render();
+  toast('Отмечено начало месячных', {
+    label: 'Отменить',
+    fn: () => {
+      state.days = JSON.parse(snap);
+      save();
+      render();
+    },
+  });
+}
+
+function endPeriodToday() {
+  const key = todayStr();
+  const cd = computeData(key);
+  if (!cd.inPeriod) {
+    toast('Месячные сейчас не идут');
+    return;
+  }
+  const snap = JSON.stringify(state.days);
+  const dd = ensureDay(key);
+  dd.period = false;
+  dd.flow = 0;
+  cleanupDay(key);
+  save();
+  render();
+  toast('Месячные завершены', {
+    label: 'Отменить',
+    fn: () => {
+      state.days = JSON.parse(snap);
+      save();
+      render();
+    },
+  });
+}
 
 function togglePeriodToday() {
   const key = todayStr();
@@ -3144,6 +3196,12 @@ document.addEventListener('click', (e) => {
       ui.calMonth = startOfMonth(todayStr());
       ui.selectedDate = todayStr();
       render();
+      break;
+    case 'start-period-today':
+      startPeriodToday();
+      break;
+    case 'end-period-today':
+      endPeriodToday();
       break;
     case 'toggle-period-today':
       togglePeriodToday();
