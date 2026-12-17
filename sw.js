@@ -1,10 +1,10 @@
 /* Ясный цикл — офлайн-кэш для PWA */
-const CACHE = 'yasnyy-tsikl-v9';
+const CACHE = 'yasnyy-tsikl-v10';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=9',
-  './app.js?v=9',
+  './styles.css?v=10',
+  './app.js?v=10',
   './manifest.webmanifest',
   './assets/icons/icon-192-v2.png',
   './assets/icons/icon-512-v2.png',

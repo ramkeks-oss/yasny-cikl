@@ -2211,6 +2211,12 @@ html[data-theme="dark"] .day.period { color: #fff; }
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 25%, transparent);
 }
 
+/* Календарь v5: сетка не вылезает за экран на узких телефонах */
+.cal-weekdays { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.day { min-width: 0; }
+
+
 
 /* Календарь: компактная шапка без заголовка */
 .page-head-compact { margin-bottom: 12px; }
