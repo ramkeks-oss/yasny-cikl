@@ -103,14 +103,15 @@ const PHASES = {
   },
 };
 
-const LOGO_MARK = `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M29 32 L25 10 L46 23"/>
-  <path d="M54 23 L75 10 L71 32"/>
-  <circle cx="50" cy="53" r="27" stroke-dasharray="149 21" transform="rotate(138 50 53)"/>
-  <path d="M41 53 C44 57 48 57 50 53 C52 57 56 57 59 53" stroke-width="4.5"/>
-  <path d="M50 58 v4" stroke-width="4"/>
-  <path d="M50 62 c-3 3 -7 3 -9 0" stroke-width="4"/>
-  <path d="M50 62 c3 3 7 3 9 0" stroke-width="4"/>
+const LOGO_MARK = `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+  <circle cx="50" cy="50" r="32.5" stroke="currentColor" stroke-width="6.5" opacity=".45"/>
+  <g fill="currentColor">
+    <ellipse cx="34.38" cy="51.17" rx="5.08" ry="6.64" transform="rotate(-24 34.38 51.17)"/>
+    <ellipse cx="42.58" cy="38.28" rx="5.27" ry="7.23" transform="rotate(-8 42.58 38.28)"/>
+    <ellipse cx="57.42" cy="38.28" rx="5.27" ry="7.23" transform="rotate(8 57.42 38.28)"/>
+    <ellipse cx="65.63" cy="51.17" rx="5.08" ry="6.64" transform="rotate(24 65.63 51.17)"/>
+    <path d="M50 48.05 C42.19 48.05 38.28 55.08 39.84 60.16 C41.41 65.23 46.48 63.67 50 67.97 C53.52 63.67 58.59 65.23 60.16 60.16 C61.72 55.08 57.81 48.05 50 48.05 Z"/>
+  </g>
 </svg>`;
 
 const CAT_PHRASES = {
