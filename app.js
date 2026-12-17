@@ -994,7 +994,7 @@ function makeStore() {
   const p = normalizeProfile({ id: uid(), color: PROFILE_COLORS[0] });
   return {
     version: 2,
-    theme: 'light',
+    theme: 'dark',
     lang: detectLang(),
     pin: '',
     activeProfileId: p.id,
@@ -1013,7 +1013,7 @@ function normalizeStore(raw) {
     const prof = normalizeProfile({ id: uid(), color: PROFILE_COLORS[0], createdAt: raw.createdAt, settings: old, days: raw.days });
     return {
       version: 2,
-      theme: old.theme === 'dark' ? 'dark' : 'light',
+      theme: old.theme === 'light' ? 'light' : 'dark',
       lang: 'ru',
       pin: /^\d{4}$/.test(String(old.pin || '')) ? String(old.pin) : '',
       activeProfileId: prof.id,
@@ -1035,7 +1035,7 @@ function normalizeStore(raw) {
   if (!ids.length) return makeStore();
   return {
     version: 2,
-    theme: raw.theme === 'dark' ? 'dark' : 'light',
+    theme: raw.theme === 'light' ? 'light' : 'dark',
     lang: (raw.lang === 'en' || raw.lang === 'zh' || raw.lang === 'ru') ? raw.lang : 'ru',
     pin: /^\d{4}$/.test(String(raw.pin || '')) ? String(raw.pin) : '',
     activeProfileId: raw.activeProfileId && profiles[raw.activeProfileId] ? raw.activeProfileId : ids[0],
@@ -1279,7 +1279,10 @@ function computeData(todayS) {
 /* ---------- Тема и навигация ---------- */
 
 function applyTheme() {
-  document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
+  const dark = state.theme === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#17131c' : '#f9f1e7');
 }
 function updateThemeIcon() {
   const btn = $('#themeBtn');
