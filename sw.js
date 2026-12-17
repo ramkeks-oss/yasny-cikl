@@ -1,15 +1,15 @@
 /* Ясный цикл — офлайн-кэш для PWA */
-const CACHE = 'yasnyy-tsikl-v3';
+const CACHE = 'yasnyy-tsikl-v4';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
-  './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png',
-  './assets/icons/icon-maskable-512.png',
-  './assets/icons/apple-touch-icon.png',
+  './assets/icons/icon-192-v2.png',
+  './assets/icons/icon-512-v2.png',
+  './assets/icons/icon-maskable-512-v2.png',
+  './assets/icons/apple-touch-icon-v2.png',
 ];
 
 self.addEventListener('install', (event) => {
