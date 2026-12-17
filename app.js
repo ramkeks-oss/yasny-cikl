@@ -522,7 +522,7 @@ const I18N = {
   'Вернуться к текущему месяцу': ['Back to the current month', '返回本月'],
   'Предыдущий месяц': ['Previous month', '上个月'],
   'Следующий месяц': ['Next month', '下个月'],
-  'Весь цикл раскрашен по фазам: месячные, фолликулярная, фертильные дни, овуляция и лютеиновая. Нажмите на день, чтобы отметить месячные или открыть дневник.': ['The whole cycle is coloured by phase: period, follicular, fertile days, ovulation and luteal. Tap a day to mark your period or open the diary.', '整个周期按阶段着色：月经期、卵泡期、易孕期、排卵期和黄体期。点击某一天即可标记月经或打开日记。'],
+  'Красным — месячные, пунктир — прогноз месячных, золотым — овуляция, зелёным — фертильные дни. Нажмите на день, чтобы отметить месячные или открыть дневник.': ['Red — period, dashed — predicted period, gold — ovulation, green — fertile days. Tap a day to mark your period or open the diary.', '红色为月经期，虚线为预计月经，金色为排卵日，绿色为易孕期。点击某一天即可标记月经或打开日记。'],
   'Месячные': ['Period', '月经'],
   'Прогноз': ['Forecast', '预测'],
   'Фертильные дни': ['Fertile days', '易孕期'],
@@ -1080,7 +1080,7 @@ const state = {
 };
 
 const ui = {
-  view: 'today',
+  view: 'calendar',
   calMonth: startOfMonth(todayStr()),
   selectedDate: todayStr(),
   diaryDate: todayStr(),
@@ -1100,7 +1100,7 @@ window.addEventListener('appinstalled', () => {
 
 function resetUi() {
   const t = todayStr();
-  ui.view = 'today';
+  ui.view = 'calendar';
   ui.calMonth = startOfMonth(t);
   ui.selectedDate = t;
   ui.diaryDate = t;
@@ -1243,6 +1243,15 @@ function computeData(todayS) {
   const predMap = {};
   for (const p of predicted) markRange(predMap, p.start, p.end, p);
 
+  // Текущие месячные: оставшиеся дни до обычной длительности показываем пунктиром-прогнозом
+  if (inPeriod && lastStart && predLen > 1) {
+    const fullEnd = addDays(lastStart, predLen - 1);
+    if (fullEnd > todayS) {
+      const cur = { start: addDays(todayS, 1), end: fullEnd };
+      markRange(predMap, cur.start, cur.end, cur);
+    }
+  }
+
   // 5. Фазы всего цикла по дням: для цветного календаря
   const phaseMap = {};
   const markCyclePhases = (start, len) => {
@@ -1307,7 +1316,7 @@ function updateNav() {
   });
 }
 function setView(view) {
-  ui.view = ['today', 'calendar', 'diary', 'stats'].includes(view) ? view : 'today';
+  ui.view = ['today', 'calendar', 'diary', 'stats'].includes(view) ? view : 'calendar';
   render();
   try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
 }
@@ -1440,6 +1449,7 @@ function render() {
   today = todayStr();
   applyTheme();
   updateThemeIcon();
+  if (ui.view !== 'today' && !computeData(today).hasData) ui.view = 'today';
   updateNav();
   updateProfileButton();
   const main = $('#main');
@@ -1719,7 +1729,7 @@ function viewCalendar() {
         <button type="button" class="icon-btn" data-act="cal-step" data-delta="1" aria-label="Следующий месяц">${I.chevR}</button>
       </div>
     </div>
-    <p class="cal-note">Весь цикл раскрашен по фазам: месячные, фолликулярная, фертильные дни, овуляция и лютеиновая. Нажмите на день, чтобы отметить месячные или открыть дневник.</p>
+    <p class="cal-note">Красным — месячные, пунктир — прогноз месячных, золотым — овуляция, зелёным — фертильные дни. Нажмите на день, чтобы отметить месячные или открыть дневник.</p>
     <div class="cal-weekdays">
       ${weekdayShortList().map(w => `<span>${w}</span>`).join('')}
     </div>
@@ -3404,8 +3414,11 @@ document.addEventListener('submit', (e) => {
   ui.selectedDate = t;
   ui.diaryDate = t;
   ui.calMonth = startOfMonth(date);
-  ui.view = 'today';
+  ui.view = 'calendar';
   render();
+  try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { /* старые браузеры */ }
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
   toast('Календарь готов — прогноз уже рассчитан');
 });
 
