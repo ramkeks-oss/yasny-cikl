@@ -2371,15 +2371,6 @@ html body button.day:focus-visible { outline:2px dashed currentColor; outline-of
 .phase-step { font-size:12px; white-space:normal; overflow-wrap:anywhere }
 .phase-step.on { font-weight:700 }
 .phase-step.on::before { width:6px; height:6px }
-@media (min-width:861px) {
-  .hero:has(> .ring-wrap):has(> .hero-title):has(> .hero-stats) {
-    display:grid; grid-template-columns:38% minmax(0,1fr); column-gap:24px; align-items:center;
-  }
-  .hero:has(> .ring-wrap):has(> .hero-title):has(> .hero-stats) > :where(:not(.ring-wrap,.hero-stats,.hero-cat,.hero-ornament)) { grid-column:2; min-width:0 }
-  .hero:has(> .hero-title):has(> .hero-stats) > .ring-wrap { grid-area:1/1/span 4/2; margin:auto }
-  .hero:has(> .ring-wrap):has(> .hero-title) > .hero-stats { grid-column:1/-1 }
-  .hero:has(> .ring-wrap):has(> .hero-title) > :is(.hero-cat,.hero-ornament) { grid-column:auto }
-}
 
 /* 5. Diary and statistics */
 .chips,.scale { gap:8px; flex-wrap:wrap }
@@ -2457,5 +2448,363 @@ dialog.dialog { width:min(520px,calc(100vw - 24px)); max-height:92vh; max-height
   .topbar-inner { padding: 8px 6px 8px 8px; gap: 4px; }
   .top-actions { gap: 2px; }
   .brand-text strong { font-size: 21px; }
+}
+
+
+
+/* ============================================================
+   Ясный цикл · V3 «Живой альманах» (18.12.2026)
+   ============================================================ */
+@media screen {
+  /* 1. Фон и заголовки страниц */
+  html body {
+    background:
+      radial-gradient(90% 520px at 8% -8%, var(--berry-soft), transparent 62%),
+      radial-gradient(80% 520px at 100% 4%, var(--sage-soft), transparent 58%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    color: var(--ink);
+  }
+  .app { max-width: 980px; padding-top: 26px; }
+  .page-head { margin-bottom: 22px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-weight: 700;
+    letter-spacing: .08em;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+  .page-head h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    margin-top: 12px;
+  }
+  .page-head .lead { font-size: 15px; line-height: 1.55; max-width: 62ch; }
+  .page-head-compact { margin-bottom: 14px; }
+
+  /* 2. Шапка и навигация */
+  .topbar-inner {
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    box-shadow: 0 14px 38px color-mix(in srgb, var(--ink) 12%, transparent), inset 0 1px 0 rgba(255, 255, 255, .5);
+  }
+  html[data-theme="dark"] .topbar-inner {
+    box-shadow: 0 16px 44px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .08);
+  }
+  .tab.active {
+    background: linear-gradient(135deg, var(--berry), var(--berry-strong));
+    color: var(--on-berry);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--berry) 34%, transparent);
+  }
+  .tab.active svg { color: var(--on-berry); }
+  .mobilenav {
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+    box-shadow: 0 18px 42px rgba(30, 18, 28, .24);
+  }
+  html[data-theme="dark"] .mobilenav { box-shadow: 0 18px 42px rgba(0, 0, 0, .6); }
+  .mnav-btn.active,
+  html[data-theme="dark"] .mnav-btn.active {
+    background: linear-gradient(135deg, var(--berry), var(--berry-strong));
+    color: var(--on-berry);
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--berry) 30%, transparent);
+  }
+  .mnav-btn.active svg { color: var(--on-berry); }
+
+  /* 3. Карточки, иконки, кнопки */
+  .card {
+    border-radius: 26px;
+    border: 1px solid color-mix(in srgb, var(--line) 86%, transparent);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--surface) 96%, var(--surface-2)), var(--surface) 58%);
+    box-shadow: 0 14px 36px color-mix(in srgb, var(--ink) 7%, transparent), 0 2px 6px color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+  html[data-theme="dark"] .card {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .28), 0 2px 6px rgba(0, 0, 0, .2);
+  }
+  .card-head { margin-bottom: 16px; }
+  .card-head :is(h2, h3) { font-size: 22px; letter-spacing: -.015em; }
+  .card-icon { width: 40px; height: 40px; border-radius: 13px; }
+  .card-icon svg { width: 21px; height: 21px; }
+  .btn.btn-primary {
+    color: var(--on-berry);
+    background: linear-gradient(135deg, var(--berry), var(--berry-strong));
+    box-shadow: 0 12px 26px color-mix(in srgb, var(--berry) 34%, transparent), inset 0 1px 0 rgba(255, 255, 255, .22);
+  }
+  @media (hover: hover) {
+    .btn.btn-primary:hover {
+      background: linear-gradient(135deg, var(--berry), var(--berry-strong));
+      filter: brightness(1.06);
+    }
+  }
+
+  /* 4. Сегодня: hero-дашборд */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 112px;
+    grid-template-areas:
+      "title ring"
+      "sub sub"
+      "note note"
+      "actions actions"
+      "stats stats";
+    column-gap: 12px;
+    row-gap: 12px;
+    align-items: center;
+    text-align: left;
+    padding: 22px 18px 18px;
+    border-radius: 28px;
+    border: 1px solid color-mix(in srgb, var(--phase, var(--berry)) 24%, var(--line));
+    background:
+      radial-gradient(120% 120% at 100% 0%, var(--phase-soft, var(--berry-soft)) 0%, transparent 58%),
+      linear-gradient(155deg, color-mix(in srgb, var(--surface) 96%, var(--surface-2)), var(--surface) 62%);
+    box-shadow: 0 24px 58px color-mix(in srgb, var(--ink) 11%, transparent);
+  }
+  html[data-theme="dark"] .hero {
+    background:
+      radial-gradient(120% 120% at 100% 0%, var(--phase-soft, var(--berry-soft)) 0%, transparent 58%),
+      linear-gradient(155deg, #2c2137 0%, #1d1626 72%);
+    box-shadow: 0 26px 62px rgba(0, 0, 0, .42);
+  }
+  .hero > .hero-title {
+    grid-area: title;
+    margin: 0;
+    text-align: left;
+    font-size: clamp(25px, 7vw, 32px);
+    line-height: 1.12;
+    align-self: end;
+    text-wrap: balance;
+  }
+  .hero > .ring-wrap {
+    grid-area: ring;
+    width: 112px;
+    height: 112px;
+    margin: 0;
+    justify-self: end;
+    align-self: center;
+  }
+  .hero > .ring-wrap .ring-num { font-size: 36px; }
+  .hero > .ring-wrap .ring-label { font-size: 8.5px; letter-spacing: .05em; }
+  .hero > .hero-sub {
+    grid-area: sub;
+    margin: 0;
+    text-align: left;
+    font-size: 14.5px;
+    line-height: 1.48;
+    color: var(--ink-2);
+    opacity: .92;
+  }
+  .hero > .hero-note { grid-area: note; margin: 0; text-align: left; }
+  .hero > .hero-actions { grid-area: actions; margin: 2px 0 0; }
+  .hero > .hero-stats { grid-area: stats; margin: 4px 0 0; }
+  .hero > .hero-cat {
+    left: auto;
+    right: 6px;
+    top: 2px;
+    width: 76px;
+    height: 70px;
+    opacity: .08;
+  }
+  .hero > .hero-ornament.tr { top: 6px; right: 4px; opacity: .16; }
+  .hero > .hero-ornament.bl { bottom: 8px; left: 6px; opacity: .14; }
+  .hero-stat {
+    padding: 11px 12px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
+    border-color: color-mix(in srgb, var(--line) 80%, transparent);
+  }
+  .hero-stat .k { font-size: 10px; letter-spacing: .05em; }
+  .hero-stat .v { font-size: 16px; }
+  .hero-stat .s { font-size: 10.5px; line-height: 1.35; }
+  .hero .period-actions .btn { min-height: 48px; }
+
+  /* 5. Календарь */
+  .card:has(.cal-grid) {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 28px;
+    border-color: color-mix(in srgb, var(--berry) 20%, var(--line));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 90%, var(--berry-tint)), var(--surface) 34%);
+    box-shadow: 0 22px 56px color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  html[data-theme="dark"] .card:has(.cal-grid) {
+    background: linear-gradient(180deg, #2a1f34, #1f1828 36%);
+    border-color: color-mix(in srgb, var(--berry) 26%, var(--line));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .42);
+  }
+  .card:has(.cal-grid) > .cal-top {
+    margin: 0;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+    align-items: center;
+  }
+  .cal-month { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; color: var(--ink); }
+  .cal-nav .icon-btn { width: 44px; height: 44px; border-radius: 50%; }
+  .cal-nav .today-btn { border-radius: 999px; }
+  .card:has(.cal-grid) > .cal-note { margin: 14px 0 12px; padding: 0 24px; font-size: 13px; color: var(--muted); }
+  .card:has(.cal-grid) > .cal-weekdays { padding: 0 20px; margin-bottom: 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+  .card:has(.cal-grid) > .cal-grid { padding: 0 20px; gap: 8px; }
+  .cal-grid .day {
+    min-height: 72px;
+    border-radius: 16px;
+    padding: 6px;
+    border: 1px solid color-mix(in srgb, var(--line) 62%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+    transition: transform .14s ease, box-shadow .14s ease, background-color .14s ease;
+  }
+  .cal-grid .day:hover { transform: translateY(-2px); }
+  .day.period {
+    background: linear-gradient(145deg, var(--berry), var(--berry-strong));
+    color: var(--on-berry);
+    border-color: transparent;
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--berry) 26%, transparent);
+  }
+  html[data-theme="dark"] .day.period { color: var(--on-berry); }
+  .day.predicted { background: var(--berry-tint); color: var(--berry-strong); border: 1px dashed var(--berry); }
+  .day.follicular, .day.fertile { background: var(--sage-soft); }
+  .day.fertile { background-image: linear-gradient(to top, var(--sage) 4px, transparent 4px); }
+  .day.luteal { background: var(--plum-soft); }
+  .day.ovulation { box-shadow: inset 0 0 0 2px var(--gold); }
+  .day.today { text-decoration: underline 2px; text-underline-offset: 3px; border-color: transparent; }
+  .day.selected { outline: none; box-shadow: inset 0 0 0 2px currentColor; }
+  .card:has(.cal-grid) > .legend {
+    margin: 14px 20px 0;
+    padding: 14px 0 0;
+    border-top: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+    gap: 8px 14px;
+  }
+  .legend .sw { width: 14px; height: 14px; border-radius: 5px; }
+  .card:has(.cal-grid) > .cal-history { padding: 8px 24px 22px; justify-content: stretch; }
+  .card:has(.cal-grid) > .cal-history .btn {
+    width: 100%;
+    justify-content: center;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
+    border: 1px dashed color-mix(in srgb, var(--berry) 45%, var(--line));
+    color: var(--berry-strong);
+  }
+  .day-card {
+    border-left: 4px solid var(--berry);
+    background: linear-gradient(120deg, color-mix(in srgb, var(--surface) 90%, var(--berry-tint)), var(--surface) 46%);
+  }
+
+  /* 6. Дневник */
+  .date-nav {
+    padding: 10px 12px;
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--surface) 90%, var(--surface-2));
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--ink) 7%, transparent);
+    gap: 8px;
+  }
+  .date-nav .date-display { font-size: clamp(21px, 2.6vw, 29px); }
+  .date-nav .icon-btn { border-radius: 50%; }
+  .diary-meta .badge { padding: 6px 12px; }
+
+  /* 7. Статистика */
+  .stat-grid { gap: 10px; }
+  .stat-card {
+    border-radius: 22px;
+    padding: 18px 16px 16px;
+    box-shadow: inset 0 3px 0 var(--accent, var(--berry)), 0 12px 30px color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .stat-card:nth-child(1) { --accent: var(--berry); }
+  .stat-card:nth-child(2) { --accent: var(--gold); }
+  .stat-card:nth-child(3) { --accent: var(--sage); }
+  .stat-card:nth-child(4) { --accent: var(--plum); }
+  .stat-card::after { width: 116px; height: 116px; right: -34px; top: -34px; opacity: .5; }
+  .stat-card .v { overflow-wrap: normal; word-break: keep-all; font-size: clamp(26px, 3vw, 36px); }
+  .stat-card:nth-child(4) .v { font-size: clamp(22px, 2.5vw, 32px); }
+  .stat-card .s { font-size: 12.5px; }
+  .ch-bar { fill: var(--berry); }
+
+  /* 8. Онбординг и диалоги */
+  .onboard {
+    border-radius: 32px;
+    border: 1px solid color-mix(in srgb, var(--berry) 22%, var(--line));
+    background:
+      radial-gradient(100% 70% at 50% 0%, var(--berry-tint), transparent 62%),
+      var(--surface);
+    box-shadow: 0 26px 64px color-mix(in srgb, var(--ink) 13%, transparent);
+  }
+  .onboard h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; }
+  .onboard-form {
+    background: color-mix(in srgb, var(--surface-2) 62%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+  .dialog { border-radius: 26px; }
+  .dlg-head { background: radial-gradient(120% 140% at 100% 0%, var(--berry-tint), transparent 60%); }
+
+  /* 9. Компактные экраны */
+  @media (min-width: 861px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) 176px;
+      grid-template-areas:
+        "title ring"
+        "sub ring"
+        "note note"
+        "actions actions"
+        "stats stats";
+      column-gap: 28px;
+      row-gap: 14px;
+      padding: 30px 32px 26px;
+    }
+    .hero > .hero-title { font-size: clamp(34px, 4vw, 46px); }
+    .hero > .hero-sub { font-size: 16px; max-width: 62ch; }
+    .hero > .ring-wrap { width: 168px; height: 168px; }
+    .hero > .ring-wrap .ring-num { font-size: 54px; }
+    .hero > .ring-wrap .ring-label { font-size: 10px; letter-spacing: .08em; }
+    .hero > .hero-cat { right: 14px; top: 8px; width: 150px; height: 140px; opacity: .08; }
+    .hero-stat { padding: 13px 15px; }
+    .hero-stat .k { font-size: 11px; }
+    .hero-stat .v { font-size: 19px; }
+    .hero-stat .s { font-size: 11.5px; }
+  }
+  @media (max-width: 620px) {
+    .app { padding-top: 20px; }
+    .page-head h1 { font-size: clamp(27px, 8vw, 36px); }
+    .card:has(.cal-grid) > .cal-top { padding: 16px 12px 12px; }
+    .card:has(.cal-grid) > .cal-note { padding: 0 12px; margin: 10px 0 8px; font-size: 12.5px; }
+    .card:has(.cal-grid) > .cal-weekdays { padding: 0 6px; margin-bottom: 6px; }
+    .card:has(.cal-grid) > .cal-grid { padding: 0 6px; gap: 2px; }
+    .cal-grid .day { min-height: 46px; border-radius: 12px; padding: 2px; }
+    .card:has(.cal-grid) > .legend { margin: 12px 12px 0; padding-top: 12px; gap: 6px 10px; }
+    .card:has(.cal-grid) > .cal-history { padding: 6px 12px 14px; }
+    .card:has(.cal-grid) > .cal-history .btn { border-radius: 14px; }
+    .hero { padding: 20px 16px 16px; }
+    .hero .period-actions .btn { font-size: 12.5px; padding-inline: 6px; gap: 6px; }
+    .hero .period-actions .btn svg { width: 16px; height: 16px; }
+    .hero-stat { padding: 10px 9px; }
+    .hero-stat .k { font-size: 9.5px; }
+    .hero-stat .v { font-size: 15px; }
+    .hero-stat .s { font-size: 10px; }
+    .stat-card .v { font-size: 26px; }
+    .stat-card:nth-child(4) .v { font-size: 22px; }
+    .onboard { padding: 28px 14px 22px; }
+    .onboard-form { padding: 14px; border-radius: 18px; }
+  }
+  @media (max-width: 380px) {
+    .hero { grid-template-columns: minmax(0, 1fr) 96px; column-gap: 10px; padding: 18px 14px 14px; }
+    .hero > .ring-wrap { width: 96px; height: 96px; }
+    .hero > .ring-wrap .ring-num { font-size: 31px; }
+    .hero > .ring-wrap .ring-label { font-size: 7.5px; letter-spacing: .03em; }
+    .hero > .hero-title { font-size: 24px; }
+    .stat-card { padding: 15px 12px 13px; }
+    .stat-card .v { font-size: 24px; }
+    .stat-card:nth-child(4) .v { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cal-grid .day:hover { transform: none; }
+    .btn.btn-primary:hover { filter: none; }
+  }
 }
 

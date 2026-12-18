@@ -2154,7 +2154,7 @@ function viewStats() {
     else { regWord = 'Плавает'; regSub = `разница ${range} ${daysWord(range)} — обсудите с врачом`; }
     regCard = `<div class="stat-card">
       <div class="k">Регулярность</div>
-      <div class="v" style="font-size:clamp(22px,2.8vw,30px)">${regWord}</div>
+      <div class="v">${regWord}</div>
       <div class="s">${regSub}</div>
     </div>`;
   } else {
