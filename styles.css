@@ -1413,7 +1413,7 @@ html[data-theme="dark"] .scale-btn.on { color: #201521; }
   .stat-card { padding: 14px 14px 12px; border-radius: 18px; }
   .onboard { padding: 30px 16px 24px; border-radius: 26px; }
   .onboard-form { grid-template-columns: 1fr; padding: 14px; }
-  .dlg-head, .dlg-body { padding-left: 18px; padding-right: 18px; }
+  .dlg-head, .dlg-body, .hist-foot { padding-left: 18px; padding-right: 18px; }
   .dlg-grid { grid-template-columns: 1fr; }
   .recent-date { min-width: 82px; font-size: 13px; }
 }
@@ -2220,3 +2220,29 @@ html[data-theme="dark"] .day.period { color: #fff; }
 
 /* Календарь: компактная шапка без заголовка */
 .page-head-compact { margin-bottom: 12px; }
+
+/* ---------- Внесение прошлых месячных ---------- */
+
+.onboard-history { margin-top: 14px; display: grid; gap: 8px; justify-items: center; }
+.onboard-history .btn { min-height: 46px; width: 100%; }
+.onboard-history-note { margin: 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+.cal-history { display: flex; justify-content: center; margin-top: 14px; }
+.cal-history .btn { color: var(--berry-strong); }
+html[data-theme="dark"] .cal-history .btn { color: var(--berry); }
+
+.hist-form { margin-top: 14px; }
+.hist-form .dlg-actions { margin-top: 10px; }
+.hist-opt { font-weight: 500; color: var(--faint); }
+.hist-draft { margin-top: 4px; }
+.hist-sub { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 10px; }
+.hist-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hist-item { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 15px; border: 1px solid var(--line); background: var(--surface-2); font-size: 13.5px; }
+.hist-dates { flex: 1; min-width: 0; font-weight: 600; }
+.hist-len { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.hist-del { width: 30px; height: 30px; flex-shrink: 0; }
+.hist-del svg { width: 15px; height: 15px; }
+.hist-forecast { margin-top: 16px; }
+.hist-foot { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 24px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.hist-foot .btn { width: 100%; }
+.hist-summary { margin: 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+.hist-summary:empty { display: none; }

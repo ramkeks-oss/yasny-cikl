@@ -517,6 +517,28 @@ const I18N = {
   'Работает офлайн': ['Works offline', '离线可用'],
   'Импортировать резервную копию': ['Import a backup', '导入备份'],
 
+  /* --- внесение прошлых месячных --- */
+  'Внести прошлые месячные': ['Add past periods', '补录过去的经期'],
+  'Уже вели календарь? Добавьте сразу несколько периодов из прошлого приложения.': ['Already tracked your cycle elsewhere? Add several periods from your previous app at once.', '之前用过其他应用？可以一次补录过去多个经期。'],
+  'Если вы вели календарь в другом приложении': ['If you tracked your cycle in another app', '如果您曾在其他应用记录周期'],
+  'Внесите периоды, которые отмечали в другом приложении. Достаточно начала и конца месячных — отмечать каждый день вручную не нужно.': ['Add the periods you tracked in another app. Start and end dates are enough — no need to mark every day manually.', '补录您在其他应用中记录的经期。只需填写开始和结束日期，无需逐天标记。'],
+  'Если не помните день окончания, оставьте «Конец» пустым — посчитаем по обычной длительности.': ['If you do not remember the end date, leave "End" empty — we will use your usual period length.', '如果不记得结束日期，可将“结束”留空，我们会按通常经期长度计算。'],
+  'Начало': ['Start', '开始'],
+  'Конец': ['End', '结束'],
+  'необязательно': ['optional', '可选'],
+  'Убрать период': ['Remove period', '删除这次经期'],
+  'Добавить период': ['Add period', '添加经期'],
+  'Добавленные периоды': ['Added periods', '已添加的经期'],
+  'Такой период уже добавлен': ['This period is already added', '这次经期已添加'],
+  'Внести в календарь': ['Add to calendar', '添加到日历'],
+  'Прогноз считается от самой поздней отмеченной даты. Внесите все периоды до последних месячных.': ['The forecast is calculated from the latest marked date. Add all periods up to your most recent one.', '预测从最近的标记日期开始计算。请补录到最近一次月经为止的所有经期。'],
+  'Укажите хотя бы одну дату начала': ['Enter at least one start date', '请至少填写一个开始日期'],
+  'Укажите дату начала': ['Enter a start date', '请填写开始日期'],
+  'Конец не может быть раньше начала': ["End can't be earlier than start", '结束日期不能早于开始日期'],
+  'Период длиннее 12 дней — проверьте даты': ['The period is longer than 12 days — check the dates', '经期超过12天，请检查日期'],
+  'Не удалось прочитать дату': ['Could not read the date', '无法读取日期'],
+  'Периоды внесены в календарь': ['Periods added to the calendar', '经期已添加到日历'],
+
   /* --- календарь --- */
   'Месячные, прогноз и фертильные дни': ['Periods, forecast and fertile days', '月经、预测与易孕期'],
   'Вернуться к текущему месяцу': ['Back to the current month', '返回本月'],
@@ -811,6 +833,7 @@ const I18N_PATTERNS = [
   [/^Календарь за (.+)$/, 'Calendar for $1', '$1的日历'],
   [/^Дата формирования: (.+?) · Имя: (.+?) · Приложение «Ясный цикл» \(локальные данные\)$/, m => `Generated: ${m[1]} · Name: ${tr(m[2])} · Yasny Cycle app (local data)`, m => `生成日期：${m[1]} · 姓名：${tr(m[2])} · “清晰周期”应用（本地数据）`],
   [/^Ясный цикл — (.+)$/, m => `Yasny Cycle — ${tr(m[1])}`, m => `清晰周期 — ${tr(m[1])}`],
+  [/^Периодов: (\d+) · дней: (\d+)$/, 'Periods: $1 · days: $2', '经期数：$1 · 天数：$2'],
 ];
 
 const I18N_DAY_SUFFIX = {
@@ -1691,6 +1714,10 @@ function onboardHTML() {
       </div>
       <button type="submit" class="btn btn-primary">${I.arrow}<span>Создать календарь</span></button>
     </form>
+    <div class="onboard-history">
+      <button type="button" class="btn btn-secondary btn-block" data-act="open-history">${I.clock}<span>Внести прошлые месячные</span></button>
+      <p class="onboard-history-note">Если вы вели календарь в другом приложении</p>
+    </div>
     <div class="onboard-foot">
       <span>${I.shield}Без рекламы и аккаунта</span>
       <span>${I.check}Работает офлайн</span>
@@ -1743,6 +1770,9 @@ function viewCalendar() {
       <span><i class="sw ov"></i>Овуляция</span>
       <span><i class="sw luteal"></i>Лютеиновая</span>
       <span><i class="log-dot" style="background:var(--plum);display:inline-block"></i>Есть записи</span>
+    </div>
+    <div class="cal-history">
+      <button type="button" class="btn btn-ghost btn-sm" data-act="open-history">${I.clock}<span>Внести прошлые месячные</span></button>
     </div>
   </div>`;
 
@@ -2488,6 +2518,7 @@ function openSettings() {
           <button type="button" class="action-tile" data-act="export-csv">${I.download}Экспорт CSV</button>
           <button type="button" class="action-tile" data-act="export-ics">${I.cal}В календарь (.ics)</button>
           <button type="button" class="action-tile" data-act="import-trigger">${I.upload}Импорт</button>
+          <button type="button" class="action-tile" data-act="open-history">${I.clock}Внести прошлые месячные</button>
           <button type="button" class="action-tile" data-act="print-report">${I.printer}Отчёт для врача</button>
           <button type="button" class="action-tile danger" data-act="clear-data">${I.trash}Очистить профиль</button>
         </div>
@@ -2825,6 +2856,164 @@ function deleteProfile(id) {
   const dlg = $('#profilesDialog');
   if (dlg && dlg.open) openProfiles();
   toast('Профиль удалён');
+}
+
+/* ---------- Внесение прошлых месячных ---------- */
+
+let historyDraft = [];
+
+function historyRowHTML(r, i) {
+  const len = diffDays(r.start, r.end) + 1;
+  return `<li class="hist-item">
+    <span class="hist-dates">${esc(fmtDate(r.start))} – ${esc(fmtDate(r.end))}</span>
+    <span class="hist-len">${len} ${daysWord(len)}</span>
+    <button type="button" class="icon-btn hist-del" data-act="history-remove" data-idx="${i}" aria-label="Убрать период">${I.x}</button>
+  </li>`;
+}
+
+function renderHistoryDraft() {
+  const wrap = $('#histDraftWrap');
+  if (wrap) {
+    wrap.innerHTML = historyDraft.length
+      ? `<h3 class="hist-sub">Добавленные периоды</h3><ul class="hist-list">${historyDraft.map(historyRowHTML).join('')}</ul>`
+      : '';
+    localizeElement(wrap);
+  }
+  const sum = $('#histSummary');
+  if (sum) {
+    const total = historyDraft.reduce((acc, r) => acc + diffDays(r.start, r.end) + 1, 0);
+    sum.innerHTML = historyDraft.length ? esc(tr(`Периодов: ${historyDraft.length} · дней: ${total}`)) : '';
+  }
+}
+
+function openHistory() {
+  const dlg = $('#historyDialog');
+  if (!dlg) return;
+  historyDraft = [];
+  const t = todayStr();
+  dlg.innerHTML = `
+    <div class="dlg-head">
+      <h2 id="historyTitle">Внести прошлые месячные</h2>
+      <button type="button" class="icon-btn" data-act="close-history" aria-label="Закрыть">${I.x}</button>
+    </div>
+    <div class="dlg-body">
+      <p class="dlg-note" style="margin-top:4px">Внесите периоды, которые отмечали в другом приложении. Достаточно начала и конца месячных — отмечать каждый день вручную не нужно.</p>
+      <div class="hist-form">
+        <div class="dlg-grid">
+          <div class="field">
+            <label for="histStart">Начало</label>
+            <input class="input" type="date" id="histStart" max="${t}">
+          </div>
+          <div class="field">
+            <label for="histEnd">Конец <span class="hist-opt">необязательно</span></label>
+            <input class="input" type="date" id="histEnd" max="${t}">
+          </div>
+        </div>
+        <div class="dlg-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-act="history-add">${I.plus}<span>Добавить период</span></button>
+        </div>
+        <p class="dlg-note">Если не помните день окончания, оставьте «Конец» пустым — посчитаем по обычной длительности.</p>
+      </div>
+      <div id="histDraftWrap" class="hist-draft"></div>
+      <p class="dlg-note hist-forecast">Прогноз считается от самой поздней отмеченной даты. Внесите все периоды до последних месячных.</p>
+    </div>
+    <div class="hist-foot">
+      <p class="hist-summary" id="histSummary"></p>
+      <button type="button" class="btn btn-primary" data-act="history-save">${I.check}<span>Внести в календарь</span></button>
+    </div>`;
+  localizeElement(dlg);
+  if (!dlg.open) dlg.showModal();
+  renderHistoryDraft();
+  setTimeout(() => { const inp = $('#histStart'); if (inp) inp.focus(); }, 80);
+}
+
+function readHistoryInput() {
+  const startEl = $('#histStart');
+  const endEl = $('#histEnd');
+  if (!startEl) return null;
+  const start = String(startEl.value || '').trim();
+  const endRaw = String((endEl && endEl.value) || '').trim();
+  const t = todayStr();
+  if (!start) { toast('Укажите дату начала'); startEl.focus(); return null; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !Number.isFinite(parseYMD(start).getTime())) { toast('Не удалось прочитать дату'); return null; }
+  if (start > t) { toast('Дата не может быть в будущем'); return null; }
+  let end;
+  if (endRaw) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(endRaw) || !Number.isFinite(parseYMD(endRaw).getTime())) { toast('Не удалось прочитать дату'); return null; }
+    if (endRaw < start) { toast('Конец не может быть раньше начала'); if (endEl) endEl.focus(); return null; }
+    if (endRaw > t) { toast('Дата не может быть в будущем'); if (endEl) endEl.focus(); return null; }
+    end = endRaw;
+  } else {
+    const pl = clampNum(state.settings.periodLength, 1, 12, 5);
+    end = addDays(start, pl - 1);
+    if (end > t) end = t;
+  }
+  const len = diffDays(start, end) + 1;
+  if (len < 1) { toast('Не удалось прочитать дату'); return null; }
+  if (len > 12) { toast('Период длиннее 12 дней — проверьте даты'); return null; }
+  return { start, end };
+}
+
+function addHistoryRow() {
+  const row = readHistoryInput();
+  if (!row) return;
+  if (historyDraft.some(r => r.start === row.start)) {
+    toast('Такой период уже добавлен');
+    return;
+  }
+  historyDraft.push(row);
+  historyDraft.sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
+  renderHistoryDraft();
+  const startEl = $('#histStart');
+  const endEl = $('#histEnd');
+  if (startEl) { startEl.value = ''; startEl.focus(); }
+  if (endEl) endEl.value = '';
+}
+
+function saveHistory() {
+  const startEl = $('#histStart');
+  if (startEl && String(startEl.value || '').trim()) {
+    const row = readHistoryInput();
+    if (!row) return;
+    if (!historyDraft.some(r => r.start === row.start)) {
+      historyDraft.push(row);
+      historyDraft.sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
+    }
+  }
+  if (!historyDraft.length) {
+    toast('Укажите хотя бы одну дату начала');
+    if (startEl) startEl.focus();
+    return;
+  }
+  const snap = JSON.stringify(state.days);
+  for (const r of historyDraft) {
+    let k = r.start;
+    let guard = 0;
+    while (diffDays(k, r.end) >= 0 && guard < 40) {
+      const dd = ensureDay(k);
+      dd.period = true;
+      if (!dd.flow) dd.flow = 3;
+      k = addDays(k, 1);
+      guard++;
+    }
+  }
+  const last = historyDraft[historyDraft.length - 1];
+  save();
+  historyDraft = [];
+  const dlg = $('#historyDialog');
+  if (dlg && dlg.open) dlg.close();
+  ui.view = 'calendar';
+  ui.calMonth = startOfMonth(last.end);
+  ui.selectedDate = last.end;
+  render();
+  toast('Периоды внесены в календарь', {
+    label: 'Отменить',
+    fn: () => {
+      state.days = JSON.parse(snap);
+      save();
+      render();
+    },
+  });
 }
 
 /* ---------- Экспорт / импорт / отчёт ---------- */
@@ -3296,6 +3485,30 @@ document.addEventListener('click', (e) => {
     case 'import-trigger':
       $('#importFile').click();
       break;
+    case 'open-history': {
+      const sd = $('#settingsDialog');
+      if (sd && sd.open) sd.close();
+      const pd = $('#profilesDialog');
+      if (pd && pd.open) pd.close();
+      openHistory();
+      break;
+    }
+    case 'close-history': {
+      const hd = $('#historyDialog');
+      if (hd && hd.open) hd.close();
+      historyDraft = [];
+      break;
+    }
+    case 'history-add':
+      addHistoryRow();
+      break;
+    case 'history-remove':
+      historyDraft.splice(Number(el.dataset.idx), 1);
+      renderHistoryDraft();
+      break;
+    case 'history-save':
+      saveHistory();
+      break;
     case 'print-report':
       buildReport();
       break;
@@ -3458,6 +3671,18 @@ function init() {
       if (e.key === 'Enter' && e.target && e.target.id === 'addProfName') {
         e.preventDefault();
         addProfileFromDialog();
+      }
+    });
+  }
+  const hd = $('#historyDialog');
+  if (hd) {
+    hd.addEventListener('click', (e) => {
+      if (e.target === hd) hd.close();
+    });
+    hd.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target && (e.target.id === 'histStart' || e.target.id === 'histEnd')) {
+        e.preventDefault();
+        addHistoryRow();
       }
     });
   }
