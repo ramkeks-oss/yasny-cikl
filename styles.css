@@ -2808,3 +2808,44 @@ dialog.dialog { width:min(520px,calc(100vw - 24px)); max-height:92vh; max-height
   }
 }
 
+/* V3: плавная прокрутка и жёстко закреплённая нижняя панель */
+@media screen {
+  html { scroll-behavior: smooth; }
+  html body { overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+  .bg-decor { transform: translateZ(0); }
+  .bg-decor .blob { will-change: transform; }
+
+  @media (max-width: 860px) {
+    .topbar-inner {
+      background: var(--surface);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .mobilenav {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      transform: none;
+      width: 100%;
+      max-width: none;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      gap: 4px;
+      border-radius: 22px 22px 0 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: 0 -10px 30px rgba(30, 18, 28, .2);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      will-change: transform;
+    }
+    html[data-theme="dark"] .mobilenav {
+      background: var(--surface);
+      box-shadow: 0 -12px 30px rgba(0, 0, 0, .55);
+    }
+    .mnav-btn { border-radius: 16px; }
+    .app { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
+  }
+}
+
