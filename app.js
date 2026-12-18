@@ -1755,7 +1755,6 @@ function viewCalendar() {
         <button type="button" class="icon-btn" data-act="cal-step" data-delta="1" aria-label="Следующий месяц">${I.chevR}</button>
       </div>
     </div>
-    <p class="cal-note">Красным — месячные, пунктир — прогноз месячных, золотым — овуляция, зелёным — фертильные дни. Нажмите на день, чтобы отметить месячные или открыть дневник.</p>
     <div class="cal-weekdays">
       ${weekdayShortList().map(w => `<span>${w}</span>`).join('')}
     </div>
