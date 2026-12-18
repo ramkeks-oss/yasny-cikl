@@ -2005,7 +2005,7 @@ function viewDiary() {
 
   // Последние записи
   const recentKeys = Object.keys(state.days)
-    .filter(k => hasLog(state.days[k]))
+    .filter(k => k <= today && hasLog(state.days[k]))
     .sort().reverse().slice(0, 6);
   let recentCard = '';
   if (recentKeys.length) {
@@ -2291,9 +2291,13 @@ function startPeriodToday() {
     return;
   }
   const snap = JSON.stringify(state.days);
-  const dd = ensureDay(key);
-  dd.period = true;
-  dd.flow = dd.flow || 3;
+  const per = clampNum(state.settings.periodLength, 1, 12, 5);
+  for (let i = 0; i < per; i++) {
+    const k = addDays(key, i);
+    const dd = ensureDay(k);
+    dd.period = true;
+    dd.flow = dd.flow || 3;
+  }
   save();
   render();
   toast('Отмечено начало месячных', {
@@ -2304,6 +2308,16 @@ function startPeriodToday() {
       render();
     },
   });
+}
+
+function clearFuturePeriodDays(afterKey) {
+  for (const k of Object.keys(state.days)) {
+    if (k > afterKey && state.days[k] && state.days[k].period) {
+      state.days[k].period = false;
+      state.days[k].flow = 0;
+      cleanupDay(k);
+    }
+  }
 }
 
 function endPeriodToday() {
@@ -2318,6 +2332,7 @@ function endPeriodToday() {
   dd.period = false;
   dd.flow = 0;
   cleanupDay(key);
+  clearFuturePeriodDays(key);
   save();
   render();
   toast('Месячные завершены', {
@@ -2338,6 +2353,7 @@ function togglePeriodToday() {
   if (was) {
     dd.period = false;
     dd.flow = 0;
+    clearFuturePeriodDays(key);
   } else {
     dd.period = true;
     dd.flow = 3;
@@ -3606,9 +3622,8 @@ document.addEventListener('submit', (e) => {
   state.settings.cycleLength = cyc;
   state.settings.periodLength = per;
 
-  // Отмечаем прошедшие дни месячных (не дальше сегодняшнего)
-  const plannedEnd = addDays(date, per - 1);
-  const markEnd = plannedEnd > t ? t : plannedEnd;
+  // Отмечаем все дни месячных, включая ближайшие дни текущего периода
+  const markEnd = addDays(date, per - 1);
   let k = date;
   let guard = 0;
   while (diffDays(k, markEnd) >= 0 && guard < 20) {
