@@ -332,6 +332,7 @@ const I18N = {
   'Ясный цикл — женский календарь': ["Yasny Cycle — women's cycle calendar", '清晰周期 — 女性周期日历'],
   'Ясный цикл — женский календарь цикла. Работает офлайн, без рекламы и аккаунтов. Данные остаются на вашем устройстве.': ["Yasny Cycle — women's cycle calendar. Works offline, with no ads and no account. Your data stays on your device.", '清晰周期 — 女性月经周期日历。离线可用，无广告、无需账号。数据仅保存在您的设备上。'],
   'Ясный цикл — на главную': ['Yasny Cycle — home', '清晰周期 — 返回首页'],
+  'Политика конфиденциальности': ['Privacy Policy', '隐私政策'],
   'женский календарь': ["women's calendar", '女性日历'],
   'Язык / Language': ['Language', '语言'],
   'Разделы': ['Sections', '栏目'],
@@ -1719,6 +1720,7 @@ function onboardHTML() {
       <span>${I.shield}Без рекламы и аккаунта</span>
       <span>${I.check}Работает офлайн</span>
       <span>${I.upload}<button type="button" class="link-btn" data-act="import-trigger">Импортировать резервную копию</button></span>
+      <span>${I.shield}<a class="link-btn" href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></span>
     </div>
   </section>`;
 }
@@ -2557,6 +2559,7 @@ function openSettings() {
       <section class="dlg-section">
         <h3>О приложении</h3>
         <p class="dlg-note" style="margin-top:0">«Ясный цикл» — женский календарь. Не медицинское приложение и не метод контрацепции. Прогнозы основаны на средней длине ваших циклов и могут ошибаться. При тревожных симптомах обратитесь к врачу.</p>
+        <p class="dlg-note" style="margin-top:8px"><a class="link-btn" href="privacy.html" target="_blank" rel="noopener">${I.shield}Политика конфиденциальности</a></p>
       </section>
     </div>`;
   localizeElement(dlg);

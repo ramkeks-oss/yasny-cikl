@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#16111c">
+  <title>Политика конфиденциальности — Ясный цикл</title>
+  <style>
+    :root {
+      --bg: #16111c;
+      --surface: #241d2c;
+      --surface-2: #302738;
+      --ink: #fcf7fb;
+      --ink-2: #e6dceb;
+      --muted: #cbbed1;
+      --line: #45394f;
+      --berry: #ff99bc;
+      --berry-soft: #50283e;
+      --sage: #93ddb5;
+      --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8f2e9;
+        --surface: #fffdfa;
+        --surface-2: #f7f1eb;
+        --ink: #291f2c;
+        --ink-2: #493b4e;
+        --muted: #67596b;
+        --line: #e7dcd5;
+        --berry: #aa2859;
+        --berry-soft: #f8dde7;
+        --sage: #286447;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(90% 520px at 8% -8%, var(--berry-soft), transparent 62%),
+        var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 var(--font-ui);
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: clamp(22px, 4vw, 40px);
+      box-shadow: 0 22px 56px rgba(0, 0, 0, .25);
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font: 700 22px/1.1 var(--font-display);
+    }
+    .brand svg { color: var(--berry); flex-shrink: 0; }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .back:hover { border-color: var(--berry); color: var(--ink); }
+    h1 {
+      font: 700 clamp(28px, 5vw, 40px)/1.12 var(--font-display);
+      letter-spacing: -.02em;
+      margin: 0 0 8px;
+    }
+    .date { color: var(--muted); font-size: 13.5px; margin: 0 0 22px; }
+    h2 {
+      font: 700 20px/1.25 var(--font-display);
+      letter-spacing: -.01em;
+      margin: 28px 0 10px;
+    }
+    p { margin: 0 0 12px; color: var(--ink-2); }
+    ul { margin: 0 0 12px; padding-left: 22px; color: var(--ink-2); }
+    li { margin-bottom: 6px; }
+    li::marker { color: var(--berry); }
+    .highlight {
+      margin: 18px 0 6px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid color-mix(in srgb, var(--berry) 32%, var(--line));
+      background: color-mix(in srgb, var(--berry-soft) 45%, var(--surface));
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    a { color: var(--berry); }
+    :focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; border-radius: 6px; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <div class="top">
+        <a class="brand" href="index.html" aria-label="Ясный цикл — в приложение">
+          <svg viewBox="0 0 100 100" width="34" height="34" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="32.5" stroke="currentColor" stroke-width="6.5" opacity=".45"/>
+            <g fill="currentColor">
+              <ellipse cx="34.38" cy="51.17" rx="5.08" ry="6.64" transform="rotate(-24 34.38 51.17)"/>
+              <ellipse cx="42.58" cy="38.28" rx="5.27" ry="7.23" transform="rotate(-8 42.58 38.28)"/>
+              <ellipse cx="57.42" cy="38.28" rx="5.27" ry="7.23" transform="rotate(8 57.42 38.28)"/>
+              <ellipse cx="65.63" cy="51.17" rx="5.08" ry="6.64" transform="rotate(24 65.63 51.17)"/>
+              <path d="M50 48.05 C42.19 48.05 38.28 55.08 39.84 60.16 C41.41 65.23 46.48 63.67 50 67.97 C53.52 63.67 58.59 65.23 60.16 60.16 C61.72 55.08 57.81 48.05 50 48.05 Z"/>
+            </g>
+          </svg>
+          Ясный цикл
+        </a>
+        <a class="back" href="index.html">← В приложение</a>
+      </div>
+
+      <h1>Политика конфиденциальности</h1>
+      <p class="date">Редакция от 18 декабря 2026 года</p>
+
+      <div class="highlight">
+        «Ясный цикл» хранит записи о цикле, самочувствии и заметки только на вашем устройстве. В текущей версии эти данные никуда не отправляются: ни разработчику, ни в облако, ни третьим лицам.
+      </div>
+
+      <h2>1. Общие положения</h2>
+      <p>Настоящая политика описывает, какие сведения использует приложение «Ясный цикл» (далее — приложение), где они хранятся и как вы можете ими управлять. Приложение работает офлайн и не требует регистрации и входа в аккаунт.</p>
+
+      <h2>2. Какие данные хранятся на устройстве</h2>
+      <ul>
+        <li>отметки календаря: даты и длительность месячных, интенсивность, прогнозные фазы;</li>
+        <li>записи дневника: настроение, симптомы, боль, энергия, температура, близость, заметки;</li>
+        <li>настройки профилей: имя (если вы его указали), цвет, длина цикла, длительность месячных, напоминания, язык и тема;</li>
+        <li>код-замок и настройки отображения приложения.</li>
+      </ul>
+      <p>Все эти данные хранятся локально в памяти браузера (localStorage) под ключом <code>faza.cycle.v1</code> и остаются на вашем устройстве.</p>
+
+      <h2>3. Передача данных в интернет</h2>
+      <p>В текущей версии приложение не отправляет ваши записи на серверы, не синхронизирует их между устройствами и не передаёт третьим лицам. В приложении нет рекламных сетей, счётчиков аналитики, трекеров и сторонних скриптов.</p>
+      <p>Единственная внешняя ссылка — кнопка «Помочь котикам» в разделе добрых дел. Она открывает сайт приюта «Муркоша» в браузере. После перехода действует политика конфиденциальности этого сайта; приложение не передаёт ему ваши записи.</p>
+
+      <h2>4. Экспорт и резервные копии</h2>
+      <p>Вы можете сами сохранить резервную копию в JSON или CSV. Файл сохраняется на ваше устройство средствами браузера. Разработчик не получает копию файла. Передавайте такие файлы только доверенным лицам, так как в них есть ваши личные записи.</p>
+
+      <h2>5. Защита и хранение</h2>
+      <p>Данные защищены механизмами браузера и устройства. Код-замок в приложении скрывает интерфейс от случайных глаз, но не шифрует содержимое localStorage. Для дополнительной защиты рекомендуем использовать пароль или биометрию на телефоне и периодически делать экспорт JSON.</p>
+      <p>Вы можете удалить данные в любой момент: очистить профиль в настройках, удалить приложение или очистить данные сайта в браузере. После этого восстановить записи без резервной копии невозможно.</p>
+
+      <h2>6. Права пользователя</h2>
+      <ul>
+        <li>получать доступ к своим записям и изменять их в приложении;</li>
+        <li>экспортировать данные в JSON или CSV;</li>
+        <li>удалить профиль или все данные на устройстве;</li>
+        <li>не пользоваться приложением и удалить его в любой момент.</li>
+      </ul>
+
+      <h2>7. Будущие функции</h2>
+      <p>Если в будущих версиях появится необязательная привязка почты и облачная резервная копия, она будет работать только после вашего явного согласия. В этом случае в политике будет указано, какие данные передаются, куда и как они защищены (включая шифрование на устройстве перед отправкой). Без вашего согласия синхронизация включаться не будет.</p>
+
+      <h2>8. Контакты</h2>
+      <p>По вопросам конфиденциальности и работы приложения: <a href="mailto:ramkeks@gmail.com">ramkeks@gmail.com</a>.</p>
+
+      <p class="note">«Ясный цикл» не является медицинским изделием и методом контрацепции. Прогнозы рассчитываются по вашим отметкам и могут ошибаться.</p>
+      <footer>© 2026 Ясный цикл</footer>
+    </div>
+  </main>
+</body>
+</html>
