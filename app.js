@@ -1525,9 +1525,6 @@ function viewToday() {
       const hi = fmtDateShort(addDays(d.nextStart, d.spread));
       sub = `Ожидаются ${fmtDate(d.nextStart)}. Возможный разброс: ${lo} – ${hi}.`;
     }
-    if (d.daysToNext > 0 && d.recent.length === 0) {
-      note = `<span class="hero-note">${I.info}Прогноз пока по настройкам (${d.avg} ${daysWord(d.avg)}). Укажите прошлые месячные — станет точнее.</span>`;
-    }
   }
 
   const periodBtns = `<div class="period-actions">
