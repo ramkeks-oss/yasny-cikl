@@ -103,16 +103,7 @@ const PHASES = {
   },
 };
 
-const LOGO_MARK = `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-  <circle cx="50" cy="50" r="32.5" stroke="currentColor" stroke-width="6.5" opacity=".45"/>
-  <g fill="currentColor">
-    <ellipse cx="34.38" cy="51.17" rx="5.08" ry="6.64" transform="rotate(-24 34.38 51.17)"/>
-    <ellipse cx="42.58" cy="38.28" rx="5.27" ry="7.23" transform="rotate(-8 42.58 38.28)"/>
-    <ellipse cx="57.42" cy="38.28" rx="5.27" ry="7.23" transform="rotate(8 57.42 38.28)"/>
-    <ellipse cx="65.63" cy="51.17" rx="5.08" ry="6.64" transform="rotate(24 65.63 51.17)"/>
-    <path d="M50 48.05 C42.19 48.05 38.28 55.08 39.84 60.16 C41.41 65.23 46.48 63.67 50 67.97 C53.52 63.67 58.59 65.23 60.16 60.16 C61.72 55.08 57.81 48.05 50 48.05 Z"/>
-  </g>
-</svg>`;
+const LOGO_MARK = `<img src="assets/icons/icon-192-v3.png" alt="" style="width:100%;height:100%;border-radius:26px;display:block">`;
 
 const CAT_PHRASES = {
   menstruation: ['Мур… Грею тебе грелку.', 'Тёплый плед и отдых — то, что сейчас нужно.', 'Мур-мур. Я рядом.'],

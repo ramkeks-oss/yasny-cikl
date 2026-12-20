@@ -1,10 +1,10 @@
 /* Bloom — офлайн-кэш для PWA */
-const CACHE = 'bloom-v21';
+const CACHE = 'bloom-v22';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=21',
-  './app.js?v=21',
+  './styles.css?v=22',
+  './app.js?v=22',
   './privacy.html',
   './manifest.webmanifest',
   './assets/icons/icon-192-v3.png',
