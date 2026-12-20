@@ -2849,3 +2849,34 @@ dialog.dialog { width:min(520px,calc(100vw - 24px)); max-height:92vh; max-height
   }
 }
 
+
+/* V4 (20.12): кнопки стоят и не плавают — скролл внутри .app, шапка и нижняя панель вне потока прокрутки */
+@media screen and (max-width: 860px) {
+  html, body { height: 100%; overflow: hidden; }
+  body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 0; }
+  .topbar { position: relative; top: auto; flex: 0 0 auto; }
+  .app {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .mobilenav {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    will-change: auto;
+  }
+  .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+}

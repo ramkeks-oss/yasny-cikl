@@ -1338,10 +1338,17 @@ function updateNav() {
     else b.removeAttribute('aria-current');
   });
 }
+function scrollTopAll(smooth) {
+  const main = $('#main');
+  if (main) {
+    try { main.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' }); } catch (e) { main.scrollTop = 0; }
+  }
+  try { window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+}
 function setView(view) {
   ui.view = ['today', 'calendar', 'diary', 'stats'].includes(view) ? view : 'calendar';
   render();
-  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  scrollTopAll(true);
 }
 
 /* ---------- Язык интерфейса ---------- */
@@ -3444,7 +3451,7 @@ document.addEventListener('click', (e) => {
       ui.diaryDate = el.dataset.date || ui.selectedDate || todayStr();
       ui.view = 'diary';
       render();
-      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
+      scrollTopAll(true);
       break;
     case 'diary-step': {
       let next = addDays(ui.diaryDate, Number(el.dataset.delta));
@@ -3651,7 +3658,7 @@ document.addEventListener('submit', (e) => {
   ui.calMonth = startOfMonth(date);
   ui.view = 'calendar';
   render();
-  try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { /* старые браузеры */ }
+  scrollTopAll(false);
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
   toast('Календарь готов — прогноз уже рассчитан');
