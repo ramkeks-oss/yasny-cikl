@@ -1,16 +1,16 @@
-/* РЇСЃРЅС‹Р№ С†РёРєР» вЂ” РѕС„Р»Р°Р№РЅ-РєСЌС€ РґР»СЏ PWA */
-const CACHE = 'yasnyy-tsikl-v20';
+/* Bloom — офлайн-кэш для PWA */
+const CACHE = 'bloom-v21';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=20',
-  './app.js?v=20',
+  './styles.css?v=21',
+  './app.js?v=21',
   './privacy.html',
   './manifest.webmanifest',
-  './assets/icons/icon-192-v2.png',
-  './assets/icons/icon-512-v2.png',
-  './assets/icons/icon-maskable-512-v2.png',
-  './assets/icons/apple-touch-icon-v2.png',
+  './assets/icons/icon-192-v3.png',
+  './assets/icons/icon-512-v3.png',
+  './assets/icons/icon-maskable-512-v3.png',
+  './assets/icons/apple-touch-icon-v3.png',
 ];
 
 self.addEventListener('install', (event) => {

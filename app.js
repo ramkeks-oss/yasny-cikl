@@ -1,5 +1,5 @@
 /* ============================================================
-   Ясный цикл — женский календарь
+   Bloom — женский календарь
    Чистый JS, без зависимостей и сетевых запросов.
    Данные: localStorage (ключ faza.cycle.v1, оставлен для совместимости).
    ============================================================ */
@@ -327,10 +327,10 @@ function langNow() {
 // Русский текст -> [English, 中文]. Русский вариант остаётся в шаблонах как есть.
 const I18N = {
   /* --- бренд, навигация, замок --- */
-  'Ясный цикл': ['Yasny Cycle', '清晰周期'],
-  'Ясный цикл — женский календарь': ["Yasny Cycle — women's cycle calendar", '清晰周期 — 女性周期日历'],
-  'Ясный цикл — женский календарь цикла. Работает офлайн, без рекламы и аккаунтов. Данные остаются на вашем устройстве.': ["Yasny Cycle — women's cycle calendar. Works offline, with no ads and no account. Your data stays on your device.", '清晰周期 — 女性月经周期日历。离线可用，无广告、无需账号。数据仅保存在您的设备上。'],
-  'Ясный цикл — на главную': ['Yasny Cycle — home', '清晰周期 — 返回首页'],
+  'Bloom': ['Bloom', 'Bloom'],
+  'Bloom — женский календарь': ["Bloom — women's cycle calendar", 'Bloom — 女性周期日历'],
+  'Bloom — женский календарь цикла. Работает офлайн, без рекламы и аккаунтов. Данные остаются на вашем устройстве.': ["Bloom — women's cycle calendar. Works offline, with no ads and no account. Your data stays on your device.", 'Bloom — 女性月经周期日历。离线可用，无广告、无需账号。数据仅保存在您的设备上。'],
+  'Bloom — на главную': ['Bloom — home', 'Bloom — 返回首页'],
   'Политика конфиденциальности': ['Privacy Policy', '隐私政策'],
   'женский календарь': ["women's calendar", '女性日历'],
   'Язык / Language': ['Language', '语言'],
@@ -508,7 +508,7 @@ const I18N = {
 
   /* --- онбординг --- */
   'Ваш цикл — спокойно и понятно': ['Your cycle — calm and clear', '了解周期，从容安心'],
-  'Отметьте, когда начались последние месячные. «Ясный цикл» посчитает день цикла, фазу и следующие даты. Всё остаётся только на этом устройстве.': ['Enter when your last period started. Yasny Cycle will calculate your cycle day, phase and upcoming dates. Everything stays on this device only.', '请填写上次月经开始的日期。“清晰周期”会计算周期天数、所处阶段和接下来的日期。所有数据仅保存在此设备上。'],
+  'Отметьте, когда начались последние месячные. Bloom посчитает день цикла, фазу и следующие даты. Всё остаётся только на этом устройстве.': ['Enter when your last period started. Bloom will calculate your cycle day, phase and upcoming dates. Everything stays on this device only.', '请填写上次月经开始的日期。Bloom 会计算周期天数、所处阶段和接下来的日期。所有数据仅保存在此设备上。'],
   'Первый день месячных': ['First day of your last period', '上次月经第一天'],
   'Длина цикла, дн.': ['Cycle length, days', '周期长度（天）'],
   'Дней месячных': ['Period length, days', '经期天数'],
@@ -633,7 +633,7 @@ const I18N = {
   'Отмечено начало месячных': ['Period start marked', '已记录月经开始'],
   'Нельзя отметить месячные в будущем': ["You can't mark a period on a future date", '不能在未来日期标记月经'],
   'Этот браузер не поддерживает уведомления — напоминания работать не будут.': ["This browser does not support notifications — reminders won't work.", '此浏览器不支持通知，提醒将无法使用。'],
-  'Выключено. Уведомления работают, пока вкладка с «Ясным циклом» открыта.': ['Off. Notifications work while the Yasny Cycle tab is open.', '已关闭。仅在“清晰周期”标签页打开时才会发送通知。'],
+  'Выключено. Уведомления работают, пока вкладка с Bloom открыта.': ['Off. Notifications work while the Bloom tab is open.', '已关闭。仅在 Bloom 标签页打开时才会发送通知。'],
   'Включено. Уведомление придёт, когда до месячных останется указанное число дней.': ['On. You will get a notification when the specified number of days remains before your period.', '已开启。距离月经还有指定天数时您会收到通知。'],
   'Уведомления запрещены в настройках браузера. Разрешите их для этой страницы и включите снова.': ['Notifications are blocked in browser settings. Allow them for this page and turn reminders on again.', '通知已在浏览器设置中被禁止。请为此页面允许通知后重新开启。'],
   'Нужно разрешение на уведомления.': ['Notification permission is needed.', '需要通知权限。'],
@@ -642,7 +642,7 @@ const I18N = {
   'Как к вам обращаться': ['What should we call you', '怎么称呼您'],
   'Можно вести цикл для нескольких человек: у каждого профиля свои записи, настройки и прогнозы.': ['You can track cycles for several people: each profile has its own entries, settings and forecasts.', '可以为多人记录周期：每个档案都有各自的记录、设置和预测。'],
   'Цикл по умолчанию': ['Default cycle', '默认周期'],
-  'Эти значения используются, пока не накоплено двух полных циклов. Дальше «Ясный цикл» считает по вашим отметкам.': ['These values are used until two full cycles have been recorded. After that, Yasny Cycle calculates from your entries.', '在记录满两个完整周期之前会使用这些数值。之后“清晰周期”会根据您的记录计算。'],
+  'Эти значения используются, пока не накоплено двух полных циклов. Дальше Bloom считает по вашим отметкам.': ['These values are used until two full cycles have been recorded. After that, Bloom calculates from your entries.', '在记录满两个完整周期之前会使用这些数值。之后 Bloom 会根据您的记录计算。'],
   'Напоминания': ['Reminders', '提醒'],
   'Напоминать о месячных': ['Remind me about my period', '月经提醒'],
   'Уведомление браузера, пока открыта вкладка': ['Browser notification while the tab is open', '标签页打开时的浏览器通知'],
@@ -666,14 +666,14 @@ const I18N = {
   'Данные не уходят в интернет. Делайте экспорт раз в 1–2 месяца, чтобы не потерять историю при смене браузера или очистке памяти. Экспорт JSON сохраняет все профили, CSV и отчёт — только активный.': ["Data never leaves to the internet. Export once every 1–2 months so you don't lose your history when switching browsers or clearing storage. JSON export saves all profiles; CSV and the report cover only the active one.", '数据不会上传到互联网。建议每1–2个月导出一次，以免在更换浏览器或清除数据时丢失历史。JSON 导出会保存所有档案；CSV 和报告仅包含当前档案。'],
   'Установка на телефон': ['Install on phone', '安装到手机'],
   'Установить приложение': ['Install app', '安装应用'],
-  'Нажмите «Установить приложение», и «Ясный цикл» появится на домашнем экране как обычное приложение.': ['Tap "Install app" and Yasny Cycle will appear on your home screen like a regular app.', '点击“安装应用”，“清晰周期”就会像普通应用一样出现在主屏幕上。'],
+  'Нажмите «Установить приложение», и Bloom появится на домашнем экране как обычное приложение.': ['Tap "Install app" and Bloom will appear on your home screen like a regular app.', '点击“安装应用”，Bloom 就会像普通应用一样出现在主屏幕上。'],
   'Android (Chrome): меню ⋮ → «Установить приложение». iPhone (Safari): «Поделиться» → «На экран «Домой». Для установки страница должна открываться по https или с localhost; файл с диска тоже работает, просто без установки.': ['Android (Chrome): menu ⋮ → "Install app". iPhone (Safari): "Share" → "Add to Home Screen". For installation the page must be served over https or localhost; opening the file from disk also works, just without installation.', 'Android（Chrome）：菜单 ⋮ →“安装应用”。iPhone（Safari）：“分享”→“添加到主屏幕”。安装时页面需通过 https 或 localhost 打开；直接从磁盘打开文件也可以使用，只是无法安装。'],
   'Добрые дела': ['Good deeds', '善举'],
   'Показывать карточку «Помочь котикам» на главной': ['Show the "Help the cats" card on the home screen', '在首页显示“帮助猫咪”卡片'],
   'Показывать блок помощи котикам': ['Show the cat charity block', '显示帮助猫咪区块'],
   'Приложение остаётся бесплатным и офлайн. Кнопка «Помочь» открывает официальный сайт приюта «Муркоша» в браузере, оплата происходит на сайте фонда. Приложение не получает и не хранит платёжные данные.': ['The app stays free and offline. The "Donate" button opens the official website of the "Murkosha" shelter in your browser; payment happens on the foundation\'s website. The app never receives or stores payment data.', '本应用保持免费和离线。“捐助”按钮会在浏览器中打开“Murkosha”收容所的官方网站，捐款在该基金网站上完成。应用不会获取或保存任何支付信息。'],
   'О приложении': ['About the app', '关于应用'],
-  '«Ясный цикл» — женский календарь. Не медицинское приложение и не метод контрацепции. Прогнозы основаны на средней длине ваших циклов и могут ошибаться. При тревожных симптомах обратитесь к врачу.': ["Yasny Cycle is a women's calendar. It is not a medical app or a method of contraception. Forecasts are based on the average length of your cycles and may be wrong. If you have worrying symptoms, see a doctor.", '“清晰周期”是一款女性日历应用，并非医疗应用，也不是避孕方法。预测基于您周期的平均长度，可能有误差。如有令人担忧的症状，请咨询医生。'],
+  'Bloom — женский календарь. Не медицинское приложение и не метод контрацепции. Прогнозы основаны на средней длине ваших циклов и могут ошибаться. При тревожных симптомах обратитесь к врачу.': ["Bloom is a women's calendar. It is not a medical app or a method of contraception. Forecasts are based on the average length of your cycles and may be wrong. If you have worrying symptoms, see a doctor.", 'Bloom 是一款女性日历应用，并非医疗应用，也不是避孕方法。预测基于您周期的平均长度，可能有误差。如有令人担忧的症状，请咨询医生。'],
 
   /* --- тосты, уведомления, профили --- */
   'Приложение установлено на устройство': ['The app has been installed on your device', '应用已安装到您的设备'],
@@ -688,11 +688,11 @@ const I18N = {
   'Этот браузер не поддерживает уведомления': ['This browser does not support notifications', '此浏览器不支持通知'],
   'Разрешите уведомления в настройках браузера': ['Allow notifications in your browser settings', '请在浏览器设置中允许通知'],
   'Сначала включите напоминания и разрешите уведомления': ['First turn on reminders and allow notifications', '请先开启提醒并允许通知'],
-  'Ясный цикл · проверка': ['Yasny Cycle · test', '清晰周期 · 测试'],
+  'Bloom · проверка': ['Bloom · test', 'Bloom · 测试'],
   'Так будет выглядеть напоминание о месячных.': ['This is how a period reminder will look.', '月经提醒将会这样显示。'],
   'Уведомление отправлено': ['Notification sent', '通知已发送'],
   'Не удалось показать уведомление': ['Could not show the notification', '无法显示通知'],
-  'Ясный цикл · скоро месячные': ['Yasny Cycle · period coming soon', '清晰周期 · 月经快来了'],
+  'Bloom · скоро месячные': ['Bloom · period coming soon', 'Bloom · 月经快来了'],
   'активный': ['active', '当前'],
   'пока нет записей': ['no entries yet', '暂无记录'],
   'Цвет профиля': ['Profile color', '档案颜色'],
@@ -831,8 +831,8 @@ const I18N_PATTERNS = [
   [/^Удалить профиль «(.+)» и все его записи\? Это действие нельзя отменить\.$/, m => `Delete profile "${tr(m[1])}" and all its entries? This action can't be undone.`, m => `删除档案“${tr(m[1])}”及其所有记录？此操作无法撤销。`],
   [/^Удалить все записи профиля «(.+)»\? Это действие нельзя отменить\. Другие профили не пострадают\. Рекомендуем сначала сделать экспорт\.$/, m => `Delete all entries of profile "${tr(m[1])}"? This action can't be undone. Other profiles will not be affected. We recommend exporting first.`, m => `删除档案“${tr(m[1])}”的所有记录？此操作无法撤销。其他档案不受影响。建议先导出备份。`],
   [/^Календарь за (.+)$/, 'Calendar for $1', '$1的日历'],
-  [/^Дата формирования: (.+?) · Имя: (.+?) · Приложение «Ясный цикл» \(локальные данные\)$/, m => `Generated: ${m[1]} · Name: ${tr(m[2])} · Yasny Cycle app (local data)`, m => `生成日期：${m[1]} · 姓名：${tr(m[2])} · “清晰周期”应用（本地数据）`],
-  [/^Ясный цикл — (.+)$/, m => `Yasny Cycle — ${tr(m[1])}`, m => `清晰周期 — ${tr(m[1])}`],
+  [/^Дата формирования: (.+?) · Имя: (.+?) · Приложение «Bloom» \(локальные данные\)$/, m => `Generated: ${m[1]} · Name: ${tr(m[2])} · Bloom app (local data)`, m => `生成日期：${m[1]} · 姓名：${tr(m[2])} · Bloom 应用（本地数据）`],
+  [/^Bloom — (.+)$/, m => `Bloom — ${tr(m[1])}`, m => `Bloom — ${tr(m[1])}`],
   [/^Периодов: (\d+) · дней: (\d+)$/, 'Periods: $1 · days: $2', '经期数：$1 · 天数：$2'],
 ];
 
@@ -1363,19 +1363,19 @@ function langSwitchHTML() {
 // Статические части страницы (шапка, мобильная навигация, экран замка, title, meta)
 function applyLangStatic() {
   document.documentElement.lang = langNow();
-  document.title = tr('Ясный цикл — женский календарь');
+  document.title = tr('Bloom — женский календарь');
   const md = document.querySelector('meta[name="description"]');
-  if (md) md.setAttribute('content', tr('Ясный цикл — женский календарь цикла. Работает офлайн, без рекламы и аккаунтов. Данные остаются на вашем устройстве.'));
+  if (md) md.setAttribute('content', tr('Bloom — женский календарь цикла. Работает офлайн, без рекламы и аккаунтов. Данные остаются на вашем устройстве.'));
   const mt = document.querySelector('meta[name="apple-mobile-web-app-title"]');
-  if (mt) mt.setAttribute('content', tr('Ясный цикл'));
+  if (mt) mt.setAttribute('content', tr('Bloom'));
 
   const skip = $('.skip-link');
   if (skip) skip.textContent = tr('Перейти к содержанию');
   const brand = $('.brand');
   if (brand) {
-    brand.setAttribute('aria-label', tr('Ясный цикл — на главную'));
+    brand.setAttribute('aria-label', tr('Bloom — на главную'));
     const bs = $('.brand-text strong');
-    if (bs) bs.textContent = tr('Ясный цикл');
+    if (bs) bs.textContent = tr('Bloom');
     const bl = $('.brand-text small');
     if (bl) bl.textContent = tr('женский календарь');
   }
@@ -1403,7 +1403,7 @@ function applyLangStatic() {
     setBtn.setAttribute('title', l);
   }
   const lockT = $('#lockTitle');
-  if (lockT) lockT.textContent = tr('Ясный цикл');
+  if (lockT) lockT.textContent = tr('Bloom');
   const lockP = $('.lock-card p:not(.lock-error)');
   if (lockP) lockP.textContent = tr('Введите код, чтобы открыть календарь');
   const lockIn = $('#lockInput');
@@ -1702,7 +1702,7 @@ function onboardHTML() {
     <span class="onboard-cat" aria-hidden="true"></span>
     <span class="onboard-bloom">${LOGO_MARK}</span>
     <h1>Ваш цикл — спокойно и понятно</h1>
-    <p>Отметьте, когда начались последние месячные. «Ясный цикл» посчитает день цикла, фазу и следующие даты. Всё остаётся только на этом устройстве.</p>
+    <p>Отметьте, когда начались последние месячные. Bloom посчитает день цикла, фазу и следующие даты. Всё остаётся только на этом устройстве.</p>
     <div class="onboard-lang">
       <div class="segmented" role="group" aria-label="Язык / Language">${langSwitchHTML()}</div>
     </div>
@@ -2451,7 +2451,7 @@ function toggleSex(key) {
 
 function remStatusText(s) {
   if (!('Notification' in window)) return 'Этот браузер не поддерживает уведомления — напоминания работать не будут.';
-  if (!s.reminders) return 'Выключено. Уведомления работают, пока вкладка с «Ясным циклом» открыта.';
+  if (!s.reminders) return 'Выключено. Уведомления работают, пока вкладка с Bloom открыта.';
   if (Notification.permission === 'granted') return 'Включено. Уведомление придёт, когда до месячных останется указанное число дней.';
   if (Notification.permission === 'denied') return 'Уведомления запрещены в настройках браузера. Разрешите их для этой страницы и включите снова.';
   return 'Нужно разрешение на уведомления.';
@@ -2493,7 +2493,7 @@ function openSettings() {
             <input class="input input-num" type="number" id="setPeriod" data-bind="set-period" value="${s.periodLength}" min="1" max="12">
           </div>
         </div>
-        <p class="dlg-note">Эти значения используются, пока не накоплено двух полных циклов. Дальше «Ясный цикл» считает по вашим отметкам.</p>
+        <p class="dlg-note">Эти значения используются, пока не накоплено двух полных циклов. Дальше Bloom считает по вашим отметкам.</p>
       </section>
 
       <section class="dlg-section">
@@ -2559,7 +2559,7 @@ function openSettings() {
         <h3>Установка на телефон</h3>
         ${deferredInstallPrompt ? `<div class="dlg-actions" style="margin-top:0"><button type="button" class="btn btn-primary btn-sm" data-act="install-app">${I.download}<span>Установить приложение</span></button></div>` : ''}
         <p class="dlg-note" style="margin-top:${deferredInstallPrompt ? '10px' : '0'}">${deferredInstallPrompt
-          ? 'Нажмите «Установить приложение», и «Ясный цикл» появится на домашнем экране как обычное приложение.'
+          ? 'Нажмите «Установить приложение», и Bloom появится на домашнем экране как обычное приложение.'
           : 'Android (Chrome): меню ⋮ → «Установить приложение». iPhone (Safari): «Поделиться» → «На экран «Домой». Для установки страница должна открываться по https или с localhost; файл с диска тоже работает, просто без установки.'}</p>
       </section>
 
@@ -2574,7 +2574,7 @@ function openSettings() {
 
       <section class="dlg-section">
         <h3>О приложении</h3>
-        <p class="dlg-note" style="margin-top:0">«Ясный цикл» — женский календарь. Не медицинское приложение и не метод контрацепции. Прогнозы основаны на средней длине ваших циклов и могут ошибаться. При тревожных симптомах обратитесь к врачу.</p>
+        <p class="dlg-note" style="margin-top:0">Bloom — женский календарь. Не медицинское приложение и не метод контрацепции. Прогнозы основаны на средней длине ваших циклов и могут ошибаться. При тревожных симптомах обратитесь к врачу.</p>
         <p class="dlg-note" style="margin-top:8px"><a class="link-btn" href="privacy.html" target="_blank" rel="noopener">${I.shield}Политика конфиденциальности</a></p>
       </section>
     </div>`;
@@ -2617,7 +2617,7 @@ function testNotification() {
   if (!('Notification' in window)) return toast('Этот браузер не поддерживает уведомления');
   if (Notification.permission !== 'granted') return toast('Сначала включите напоминания и разрешите уведомления');
   try {
-    new Notification(tr('Ясный цикл · проверка'), { body: tr('Так будет выглядеть напоминание о месячных.') });
+    new Notification(tr('Bloom · проверка'), { body: tr('Так будет выглядеть напоминание о месячных.') });
     toast('Уведомление отправлено');
   } catch (e) {
     toast('Не удалось показать уведомление');
@@ -2639,7 +2639,7 @@ function checkReminders() {
     const body = left === 0
       ? `Ожидаются сегодня, ${fmtDate(d.nextStart)}`
       : `Ожидаются через ${left} ${daysWord(left)} — ${fmtDate(d.nextStart)}`;
-    new Notification(tr('Ясный цикл · скоро месячные'), { body: tr(body) });
+    new Notification(tr('Bloom · скоро месячные'), { body: tr(body) });
     localStorage.setItem(LAST_NOTIFY_KEY, key);
   } catch (e) { /* уведомления не критичны */ }
 }
@@ -3114,10 +3114,10 @@ function exportICS() {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Yasnyy Tsikl//Cycle Calendar//RU',
+    'PRODID:-//Bloom//Cycle Calendar//RU',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    `X-WR-CALNAME:${icsEsc(tr('Ясный цикл — ' + profileLabel(activeProfile())))}`,
+    `X-WR-CALNAME:${icsEsc(tr('Bloom — ' + profileLabel(activeProfile())))}`,
   ];
   const pushEvent = (uidStr, date, summary, desc) => {
     const start = date.replace(/-/g, '');
@@ -3241,7 +3241,7 @@ function buildReport() {
   const el = $('#printArea');
   el.innerHTML = `
     <h1>Отчёт о цикле</h1>
-    <div class="pr-meta">Дата формирования: ${fmtDate(t, true)} · Имя: ${esc(nameTxt)} · Приложение «Ясный цикл» (локальные данные)</div>
+    <div class="pr-meta">Дата формирования: ${fmtDate(t, true)} · Имя: ${esc(nameTxt)} · Приложение «Bloom» (локальные данные)</div>
     ${summary}
     <h2>Отмеченные месячные и длина циклов</h2>
     <table>
