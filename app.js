@@ -308,21 +308,20 @@ function weekdayShortList() {
   return WEEKDAYS_RU_SHORT;
 }
 
-/* ---------- Языки (RU / EN / ZH) ---------- */
+/* ---------- Языки (RU / EN) ---------- */
 
-const LANGS = ['ru', 'en', 'zh'];
+const LANGS = ['ru', 'en'];
 
 function detectLang() {
   try {
     const l = String((typeof navigator !== 'undefined' && navigator.language) || '').toLowerCase();
-    if (l.indexOf('zh') === 0) return 'zh';
     if (l.indexOf('ru') === 0) return 'ru';
     return 'en';
   } catch (e) { return 'ru'; }
 }
 
 function langNow() {
-  return store && (store.lang === 'en' || store.lang === 'zh') ? store.lang : 'ru';
+  return store && store.lang === 'en' ? 'en' : 'ru';
 }
 
 // Русский текст -> [English, 中文]. Русский вариант остаётся в шаблонах как есть.
@@ -1066,7 +1065,7 @@ function normalizeStore(raw) {
   return {
     version: 2,
     theme: raw.theme === 'light' ? 'light' : 'dark',
-    lang: (raw.lang === 'en' || raw.lang === 'zh' || raw.lang === 'ru') ? raw.lang : 'ru',
+    lang: raw.lang === 'en' ? 'en' : 'ru',
     pin: /^\d{4}$/.test(String(raw.pin || '')) ? String(raw.pin) : '',
     activeProfileId: raw.activeProfileId && profiles[raw.activeProfileId] ? raw.activeProfileId : ids[0],
     lastBackupAt: typeof raw.lastBackupAt === 'string' ? raw.lastBackupAt : null,
@@ -1347,7 +1346,7 @@ function setView(view) {
 
 /* ---------- Язык интерфейса ---------- */
 
-const LANG_RU_NAMES = { ru: 'Русский', en: 'English', zh: '中文' };
+const LANG_RU_NAMES = { ru: 'Русский', en: 'English' };
 
 function langSwitchHTML() {
   const cur = langNow();
@@ -1528,9 +1527,12 @@ function viewToday() {
     }
   }
 
+  const lastRun = d.runs.length ? d.runs[d.runs.length - 1] : null;
+  const endGap = lastRun ? diffDays(lastRun.end, today) : -1;
+  const canEnd = d.inPeriod || (lastRun && endGap >= 0 && endGap <= 3 && diffDays(lastRun.start, today) + 1 <= 12);
   const periodBtns = `<div class="period-actions">
     <button type="button" class="btn ${d.inPeriod ? 'btn-secondary' : 'btn-primary'}" data-act="start-period-today">${I.drop}<span>Начало месячных</span></button>
-    <button type="button" class="btn ${d.inPeriod ? 'btn-primary' : 'btn-secondary'}" data-act="end-period-today">${I.check}<span>Конец месячных</span></button>
+    <button type="button" class="btn ${canEnd ? 'btn-primary' : 'btn-secondary'}" data-act="end-period-today">${I.check}<span>Конец месячных</span></button>
   </div>`;
 
   // Кольцо
@@ -2325,15 +2327,22 @@ function clearFuturePeriodDays(afterKey) {
 function endPeriodToday() {
   const key = todayStr();
   const cd = computeData(key);
-  if (!cd.inPeriod) {
+  const last = cd.runs.length ? cd.runs[cd.runs.length - 1] : null;
+  // «Конец месячных» = сегодня последний день. Если по настройке месячные уже кончились,
+  // но сдвиг в пределах ±3 дней, продлеваем до сегодня; если ещё идут — обрезаем по сегодня.
+  const gap = last ? diffDays(last.end, key) : -1;
+  if (!last || (!cd.inPeriod && (gap < 0 || gap > 3 || diffDays(last.start, key) + 1 > 12))) {
     toast('Месячные сейчас не идут');
     return;
   }
   const snap = JSON.stringify(state.days);
-  const dd = ensureDay(key);
-  dd.period = false;
-  dd.flow = 0;
-  cleanupDay(key);
+  if (gap > 0) {
+    for (let k = addDays(last.end, 1); diffDays(k, key) >= 0; k = addDays(k, 1)) {
+      const dd = ensureDay(k);
+      dd.period = true;
+      dd.flow = dd.flow || 3;
+    }
+  }
   clearFuturePeriodDays(key);
   save();
   render();
