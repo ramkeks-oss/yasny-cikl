@@ -1,10 +1,10 @@
 /* Bloom — офлайн-кэш для PWA */
-const CACHE = 'bloom-v22';
+const CACHE = 'bloom-v23';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=22',
-  './app.js?v=22',
+  './styles.css?v=23',
+  './app.js?v=23',
   './privacy.html',
   './manifest.webmanifest',
   './assets/icons/icon-192-v3.png',
@@ -29,11 +29,35 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function putSafe(cache, key, resp) {
+  if (resp && resp.ok && resp.type === 'basic') {
+    cache.put(key, resp.clone()).catch(() => {});
+  }
+  return resp;
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  // Запуск с домашнего экрана и перезагрузки: главная страница всегда из кэша (мгновенно),
+  // даже если start_url с ?v=...; свежесть обновляется в фоне.
+  const isApp = url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+  if (req.mode === 'navigate' && isApp) {
+    event.respondWith(
+      caches.open(CACHE).then((cache) =>
+        cache.match('./index.html').then((cached) => {
+          const fresh = fetch(req)
+            .then((resp) => putSafe(cache, './index.html', resp))
+            .catch(() => null);
+          return cached || fresh.then((r) => r || Response.error());
+        })
+      )
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(req).then((cached) => {
@@ -41,11 +65,11 @@ self.addEventListener('fetch', (event) => {
         .then((resp) => {
           if (resp && resp.ok && resp.type === 'basic') {
             const copy = resp.clone();
-            caches.open(CACHE).then((cache) => cache.put(req, copy));
+            caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
           }
           return resp;
         })
-        .catch(() => cached || caches.match('./index.html'));
+        .catch(() => cached || Response.error());
 
       return cached || fresh;
     })

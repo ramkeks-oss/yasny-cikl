@@ -3724,7 +3724,7 @@ function init() {
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-      .then(reg => { reg.update().catch(() => {}); })
+      .then(reg => { setTimeout(() => reg.update().catch(() => {}), 2500); })
       .catch(() => {});
     if (hadController) {
       let reloaded = false;
